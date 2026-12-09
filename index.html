@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FCS Board Dashboard Prototype</title>
+<title>FCS Board Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/brand/fcs-mark-color.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/brand/fcs-brand.css?v=20261120">
 <style>
@@ -33,7 +34,6 @@ header{background:var(--navy);color:#fff}
 .pillars i{flex:1}
 .wave{display:block;width:100%;height:22px}
 main{max-width:1180px;margin:0 auto;padding:8px 24px 48px;display:flex;flex-direction:column;gap:22px}
-.sample{background:var(--warn-bg);color:var(--warn-ink);border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px;font-size:14px}
 nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 nav button, nav a{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:15px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 nav button:hover, nav a:hover{background:var(--fcs-teal-tint)}
@@ -56,6 +56,9 @@ button.card:hover{box-shadow:0 0 0 2px var(--teal)}
 h2{margin:0;font-family:var(--font-head);font-weight:700;font-size:17px;letter-spacing:.05em;text-transform:uppercase;line-height:1.2;color:var(--navy);text-wrap:balance}
 .label{font-size:14px;color:var(--gray)}
 .big{font-family:var(--font-accent);font-weight:700;font-size:32px;line-height:1.15;color:var(--navy);font-variant-numeric:lining-nums;word-spacing:-.08em}
+.big.empty{font-family:var(--font);font-size:18px;font-weight:600;color:var(--gray);word-spacing:normal}
+.stack{flex:1 1 300px;display:flex;flex-direction:column;gap:16px}
+.stack > .card{flex:1 0 auto}
 .small{font-size:13px;color:var(--gray)}
 .bar{height:10px;background:var(--mist);border-radius:5px;overflow:hidden}
 .bar > i{display:block;height:100%;background:var(--teal);border-radius:5px}
@@ -67,6 +70,8 @@ h2{margin:0;font-family:var(--font-head);font-weight:700;font-size:17px;letter-s
 .pill.ok{background:var(--ok-bg);color:var(--ok-ink);box-shadow:inset 3px 0 0 var(--teal)}
 .pill.watch{background:var(--warn-bg);color:var(--warn-ink);box-shadow:inset 3px 0 0 var(--orange)}
 .pill.behind{background:var(--gray);color:#fff}
+.pill.none{background:var(--fcs-navy-tint);color:var(--navy)}
+.pill.done{background:var(--navy);color:#fff}
 .pill.stale{background:var(--warn-bg);color:var(--warn-ink)}
 .stripe{height:6px;border-radius:3px;width:56px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gray)}
@@ -74,18 +79,39 @@ h2{margin:0;font-family:var(--font-head);font-weight:700;font-size:17px;letter-s
 svg{max-width:100%}
 a{color:var(--navy);font-weight:600}
 .card.navy a{color:#fff}
-.tablewrap{overflow-x:auto;background:#fff;border-radius:12px;padding:8px}
-table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
-th{background:var(--navy);color:#fff;text-align:left;padding:10px;font-weight:700}
-td{padding:8px 10px;border-bottom:1px solid var(--line)}
-tr.auto td{background:var(--fcs-teal-tint)}
-td input{font:inherit;font-size:14px;padding:8px;border:1px solid #9AA3AB;border-radius:6px;width:100%;min-width:110px;background:#fff;color:var(--ink)}
 .note{font-size:14px;color:var(--gray);max-width:70ch}
+.pri-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pri-head button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--teal);background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pri-head button:hover{background:var(--fcs-teal-tint)}
+.pri-cols{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.pri-col{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.pri-col > h3{margin:0;padding:10px 14px;border-radius:8px;color:#fff;background:var(--navy);font-family:var(--font-head);font-weight:700;font-size:16px;letter-spacing:.05em;text-transform:uppercase;line-height:1.2}
+.pri-col.prog > h3{background:#00707D}
+.pri{background:#fff;border-radius:10px;overflow:hidden;display:flex}
+.pri .edge{flex:0 0 6px;display:flex;flex-direction:column}
+.pri .edge i{flex:1}
+.pri details{flex:1;min-width:0}
+.pri summary{list-style:none;cursor:pointer;min-height:56px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.pri summary::-webkit-details-marker{display:none}
+.pri summary:hover{background:var(--fcs-ground)}
+.pri summary:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.pri .chev{flex:0 0 10px;width:10px;height:10px;border-right:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(-45deg);transition:transform .15s}
+.pri details[open] .chev{transform:rotate(45deg)}
+.pri .t{flex:1;min-width:0;font-weight:700;color:var(--navy);line-height:1.25}
+.pri .t span{display:block;font-weight:400;font-size:13px;color:var(--gray);margin-top:2px}
+.pri .pill{align-self:center}
+.pri .items{padding:0 14px 12px 36px}
+.pri h4{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--gray)}
+.pri .it{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.pri .it b{color:var(--navy)}
+.pri .it div span{display:block;font-size:14px}
+.pri .it .pill{align-self:flex-start}
+@media (prefers-reduced-motion:reduce){.pri .chev{transition:none}}
 .print-only{display:none}
 .print-section-title{font-family:var(--font-head);font-weight:700;font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal)}
 @media (max-width:560px){.head-title{text-align:left}.head-in img{height:50px}nav .print-tools{margin-left:0}}
 
-/* Print: letter landscape, colors kept. Print all pages puts each tab on its own page and leaves out the editing screen. */
+/* Print: letter landscape, colors kept. Print all pages puts each tab on its own page with every priority opened. */
 @page{size:letter landscape;margin:0.4in}
 @media print{
   html,body{background:#fff}
@@ -100,7 +126,6 @@ td input{font:inherit;font-size:14px;padding:8px;border:1px solid #9AA3AB;border
   .pillars{height:4px;margin-top:0}
   main{max-width:none;padding:10px 0 0;gap:12px}
   nav{display:none}
-  .sample{font-size:11px;padding:6px 10px}
   .card{break-inside:avoid;border:1px solid var(--line);border-top-width:4px;padding:10px 12px;gap:4px}
   .print-section-title{font-size:16px;margin-bottom:8px}
   .bar{height:7px}
@@ -116,10 +141,25 @@ td input{font:inherit;font-size:14px;padding:8px;border:1px solid #9AA3AB;border
   .card.wide svg{max-height:2in}
   .card svg[aria-label^="Cash on hand"]{width:130px}
   .big{font-size:22px}
+  .big.empty{font-size:14px}
   .grid[style]{margin-top:10px!important}
   .note{font-size:11px;margin:6px 0 0!important}
   a{text-decoration:none}
   .card a[href]{display:none}
+  .pri-head button{display:none}
+  .pri-cols{gap:10px;flex-wrap:nowrap}
+  .pri-col{flex:1 1 0;gap:5px}
+  .pri-col > h3{font-size:12px;padding:5px 10px}
+  .pri{border:1px solid var(--line);break-inside:avoid}
+  .pri summary{min-height:0;padding:4px 8px;gap:8px}
+  .pri .chev{display:none}
+  .pri .t{font-size:11.5px}.pri .t span{display:none}
+  .pri .items{padding:0 8px 4px 10px}
+  .pri h4{margin:3px 0 0;font-size:10px}
+  .pri .it{font-size:10.5px;padding:2px 0;line-height:1.25}
+  .pri .it div span{display:inline;font-size:10.5px}
+  .pri .it b::after{content:": "}
+  .pri .pill{font-size:9.5px;padding:1px 7px}
   .print-only{display:block}
   .print-section{break-before:page}
   .print-section:first-child{break-before:auto}
@@ -141,88 +181,38 @@ td input{font:inherit;font-size:14px;padding:8px;border:1px solid #9AA3AB;border
   <svg class="wave" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H1200 V8 C900 20 620 2 300 14 C180 18 80 14 0 12 Z" fill="#0D2746"></path><path d="M0 12 C80 14 180 18 300 14 C620 2 900 20 1200 8 V22 H0 Z" fill="#F3F4F5"></path></svg>
 </header>
 <main>
-  <div class="sample">Working prototype with sample numbers. Dollar figures and percentages are made up. Counts marked * come from the board chair's slide and are not yet confirmed.</div>
   <nav aria-label="Dashboard sections">
     <button type="button" data-view="overview">Overview</button>
     <button type="button" data-view="money">Money</button>
     <button type="button" data-view="neighborhoods">Neighborhoods</button>
     <button type="button" data-view="priorities">Priorities and governance</button>
-    <button type="button" data-view="sheet">Edit the numbers</button>
     <a href="https://cercasolutions.github.io/fcs-logic-model/">Logic model</a>
     <span class="print-tools" id="printTools" hidden><button type="button" id="printThis">Print this page</button><button type="button" id="printAll">Print all pages</button></span>
   </nav>
-  <div id="view"></div>
+  <div id="view"><div class="card"><div role="status">Loading the numbers…</div></div></div>
 </main>
+<script src="assets/sheet-loader.js?v=20261208"></script>
 <script>
 var LOGIC = 'https://cercasolutions.github.io/fcs-logic-model/';
-var SETTINGS = { meeting: 'December 2026 board meeting', lastMeeting: '2026-09-15' };
-// Rows mirror the planned Board Notes tab: one row per item. src "master" = reads from the Master list for Measures; "typed" = the President types it.
-var ROWS = [
- {id:'budget_month', tab:'Money', label:'Budget per month, revenue', value:118000, unit:'usd', asOf:'2026-11-15', src:'master'},
- {id:'budget_month_exp', tab:'Money', label:'Budget per month, expenses', value:114000, unit:'usd', asOf:'2026-11-15', src:'master'},
- {id:'cash_months', tab:'Money', label:'Cash on hand, months of expenses', value:1.5, unit:'months', asOf:'2026-11-15', src:'master'},
- {id:'reserve_months', tab:'Money', label:'Operating reserves, months of expenses', value:0.5, unit:'months', asOf:'2026-11-15', src:'master'},
- {id:'reserve_target', tab:'Money', label:'Reserve target, months', value:null, unit:'months', asOf:'', src:'master'},
- {id:'fund_goal', tab:'Money', label:'Annual fundraising goal', value:750000, unit:'usd', asOf:'2026-11-15', src:'master'},
- {id:'fund_raised', tab:'Money', label:'Raised to date', value:525000, unit:'usd', asOf:'2026-11-15', src:'master'},
- {id:'top3', tab:'Money', label:'Revenue from top three sources', value:62, unit:'pct', asOf:'2026-11-15', src:'master'},
- {id:'src_found', tab:'Money', group:'sources', label:'Foundations', value:45, unit:'pct', asOf:'2026-11-15', src:'master'},
- {id:'src_corp', tab:'Money', group:'sources', label:'Corporations', value:20, unit:'pct', asOf:'2026-11-15', src:'master'},
- {id:'src_ind', tab:'Money', group:'sources', label:'Individuals', value:25, unit:'pct', asOf:'2026-11-15', src:'master'},
- {id:'src_church', tab:'Money', group:'sources', label:'Churches', value:10, unit:'pct', asOf:'2026-11-15', src:'master'},
- {id:'sp_housing', tab:'Money', group:'pillars', label:'Housing', value:38, unit:'pct', asOf:'2026-09-30', src:'master'},
- {id:'sp_econ', tab:'Money', group:'pillars', label:'Economic Vitality', value:27, unit:'pct', asOf:'2026-09-30', src:'master'},
- {id:'sp_edu', tab:'Money', group:'pillars', label:'Education', value:12, unit:'pct', asOf:'2026-09-30', src:'master'},
- {id:'sp_health', tab:'Money', group:'pillars', label:'Health and Wellness', value:8, unit:'pct', asOf:'2026-09-30', src:'master'},
- {id:'sp_back', tab:'Money', group:'pillars', label:'Back office', value:15, unit:'pct', asOf:'2026-09-30', src:'master'},
-
- {id:'n_plots_hsa', tab:'Neighborhoods', group:'Footprint', label:'Historic South Atlanta, land plots *', value:655, unit:'count', asOf:'2026-11-17', src:'typed'},
- {id:'n_plots_th', tab:'Neighborhoods', group:'Footprint', label:'Thomasville Heights, land plots', value:null, unit:'count', asOf:'', src:'typed'},
- {id:'n_rentals', tab:'Neighborhoods', group:'Housing', label:'Rental homes FCS manages *', value:32, unit:'count', asOf:'2026-11-17', src:'typed'},
- {id:'n_constr', tab:'Neighborhoods', group:'Housing', label:'Workforce homes in construction *', value:3, unit:'count', asOf:'2026-11-17', src:'typed'},
- {id:'n_forsale', tab:'Neighborhoods', group:'Housing', label:'Workforce homes for sale *', value:2, unit:'count', asOf:'2026-11-17', src:'typed'},
- {id:'n_bp', tab:'Neighborhoods', group:'Housing', label:'Brownsville Pointe, phase 1 *', value:'12 condos, expected June 2027', unit:'text', asOf:'2026-11-17', src:'typed'},
- {id:'n_coop', tab:'Neighborhoods', group:'Health and Wellness', label:'Food co-op families *', value:11, unit:'count', asOf:'2026-06-10', src:'typed'},
- {id:'n_church', tab:'Neighborhoods', group:'Health and Wellness', label:'Churches in the community development cohort *', value:6, unit:'count', asOf:'2026-11-17', src:'typed'},
- {id:'n_cust', tab:'Neighborhoods', group:'Economic Development', label:'Carver Market and Community Grounds, monthly customers *', value:237, unit:'count', asOf:'2026-11-17', src:'typed'},
- {id:'n_startme', tab:'Neighborhoods', group:'Economic Development', label:'StartMe cohort, March to June 2027 *', value:7, unit:'count', asOf:'2026-11-17', src:'typed'},
- {id:'n_hs', tab:'Neighborhoods', group:'Education', label:'Head Start seats', value:null, unit:'count', asOf:'', src:'typed'},
- {id:'n_slater', tab:'Neighborhoods', group:'Education', label:'Slater Elementary enrollment *', value:410, unit:'count', asOf:'2026-11-17', src:'typed'},
- {id:'n_price', tab:'Neighborhoods', group:'Education', label:'Price Middle School enrollment *', value:197, unit:'count', asOf:'2026-11-17', src:'typed'},
-
- {id:'p1', tab:'Priorities', group:'priorities', label:'[2027 priority 1]', value:'On track', unit:'status', asOf:'2026-11-17', src:'typed'},
- {id:'p2', tab:'Priorities', group:'priorities', label:'[2027 priority 2]', value:'On track', unit:'status', asOf:'2026-11-17', src:'typed'},
- {id:'p3', tab:'Priorities', group:'priorities', label:'[2027 priority 3]', value:'Watch', unit:'status', asOf:'2026-11-17', src:'typed'},
- {id:'c_open', tab:'Priorities', group:'capacity', label:'Open positions', value:2, unit:'count', asOf:'2026-11-15', src:'master'},
- {id:'c_turn', tab:'Priorities', group:'capacity', label:'Staff turnover, year to date', value:9, unit:'pct', asOf:'2026-11-15', src:'master'},
- {id:'c_vol', tab:'Priorities', group:'capacity', label:'Volunteers', value:150, unit:'count', asOf:'2026-11-15', src:'master'},
- {id:'g_att', tab:'Priorities', group:'governance', label:'Board attendance, year to date', value:92, unit:'pct', asOf:'2026-11-15', src:'master'},
- {id:'g_give', tab:'Priorities', group:'governance', label:'Board giving participation', value:100, unit:'pct', asOf:'2026-11-15', src:'master'},
- {id:'g_vac', tab:'Priorities', group:'governance', label:'Vacant board seats', value:1, unit:'count', asOf:'2026-11-15', src:'master'},
-
- {id:'a1', tab:'Board asks', group:'asks', label:'Ask 1', value:'Two board members to join donor and foundation calls *', unit:'text', asOf:'2026-11-17', src:'typed'},
- {id:'a2', tab:'Board asks', group:'asks', label:'Ask 2', value:'Young Professionals Board fundraiser, April 2027 *', unit:'text', asOf:'2026-11-17', src:'typed'},
- {id:'a3', tab:'Board asks', group:'asks', label:'Ask 3', value:'', unit:'text', asOf:'', src:'typed'}
-];
-var MONTHS = [
- {m:'Jan',rev:95000,exp:98000},{m:'Feb',rev:100000,exp:96000},{m:'Mar',rev:110000,exp:102000},{m:'Apr',rev:105000,exp:100000},
- {m:'May',rev:120000,exp:104000},{m:'Jun',rev:98000,exp:99000},{m:'Jul',rev:112000,exp:101000},{m:'Aug',rev:108000,exp:103000},
- {m:'Sep',rev:125000,exp:100000},{m:'Oct',rev:115000,exp:98000},{m:'Nov',rev:112000,exp:99000},{m:'Dec',rev:null,exp:null}
-];
+// Everything below is filled from the FCS Dashboard Data Google Sheet when the page opens. See assets/sheet-loader.js.
+var SETTINGS = {}, ROWS = [], MONTHS = [], PRIORITIES = [], ASKS = [];
 var PILLAR = {'Footprint':'var(--navy)','Housing':'var(--teal)','Economic Development':'var(--green)','Health and Wellness':'var(--orange)','Education':'var(--lime)'};
-var VIEWS = ['overview','money','neighborhoods','priorities','sheet'];
+var VIEWS = ['overview','money','neighborhoods','priorities'];
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function row(id){for(var i=0;i<ROWS.length;i++){if(ROWS[i].id===id)return ROWS[i];}return {value:null};}
 function num(id){var v=row(id).value;return (typeof v==='number'&&isFinite(v))?v:null;}
-function group(g){return ROWS.filter(function(r){return r.group===g;});}
+function group(g){return ROWS.filter(function(r){return r.section===g;});}
 function money(n){if(n==null)return 'Not entered';var a=Math.abs(n),s=n<0?'-':'';if(a>=1e6)return s+'$'+(a/1e6).toFixed(a%1e6===0?0:1)+'M';if(a>=1e3)return s+'$'+Math.round(a/1e3)+'K';return s+'$'+Math.round(a);}
-function show(r){var v=r.value;if(v==null||v==='')return 'Not entered yet';if(r.unit==='usd')return money(v);if(r.unit==='pct')return v+'%';if(r.unit==='months')return v+' months';if(r.unit==='count')return Number(v).toLocaleString('en-US');return String(v);}
+function show(r){var v=r.value;if(v==null||v==='')return 'Not entered yet';if(r.unit==='dollars')return money(v);if(r.unit==='percent')return v+'%';if(r.unit==='months')return v+' months';if(r.unit==='count')return Number(v).toLocaleString('en-US');return String(v);}
 function asOfText(d){if(!d)return '';var p=d.split('-');var names=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return names[(+p[1]||1)-1]+' '+p[0];}
+function longDate(d){if(!d)return '';var p=d.split('-');return ['January','February','March','April','May','June','July','August','September','October','November','December'][(+p[1]||1)-1]+' '+(+p[2])+', '+p[0];}
 function stale(r){return !r.asOf || r.asOf < SETTINGS.lastMeeting;}
-// Months through the last one with a number entered. Budget to date and the chart line stop there.
-function entered(){var n=0;MONTHS.forEach(function(x,i){if(x.rev!=null||x.exp!=null)n=i+1;});return n;}
-function sum(k){return MONTHS.reduce(function(t,x){return t+(+x[k]||0);},0);}
+// Only months with a number entered count, so a blank month never reads as zero.
+function entered(k){return MONTHS.filter(function(x){return x[k]!=null;}).length;}
+function sum(k){return entered(k)?MONTHS.reduce(function(t,x){return t+(x[k]||0);},0):null;}
+function budget(id,k){var b=num(id),n=entered(k);return (b==null||!n)?null:b*n;}
+function ofBudget(a,b){var p=pctOf(a,b);return p==null?'':p+'% of budget to date';}
 function pctOf(a,b){return (b&&a!=null)?Math.round(a/b*100):null;}
 function bar(p,cls){p=Math.max(0,Math.min(100,p||0));return '<div class="bar '+(cls||'')+'"><i style="width:'+p+'%"></i></div>';}
 
@@ -231,124 +221,144 @@ function gauge(val,target){
   var x=100+80*Math.cos(ang),y=100-80*Math.sin(ang);
   var t='';
   if(target!=null){var ta=Math.PI*(1-Math.min(max,target)/max);t='<line x1="'+(100+66*Math.cos(ta)).toFixed(1)+'" y1="'+(100-66*Math.sin(ta)).toFixed(1)+'" x2="'+(100+94*Math.cos(ta)).toFixed(1)+'" y2="'+(100-94*Math.sin(ta)).toFixed(1)+'" stroke="#0D2746" stroke-width="3"/>';}
-  return '<svg viewBox="0 0 200 124" width="200" role="img" aria-label="Cash on hand gauge, '+esc(val)+' months on a scale of 0 to 6">'
+  return '<svg viewBox="0 0 200 124" width="200" role="img" aria-label="Cash on hand gauge, '+(val==null?'not entered':esc(val)+' months')+' on a scale of 0 to 6">'
    +'<path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#D6D9DB" stroke-width="16" stroke-linecap="round"/>'
    +(v>0?'<path d="M 20 100 A 80 80 0 0 1 '+x.toFixed(1)+' '+y.toFixed(1)+'" fill="none" stroke="#0199AB" stroke-width="16" stroke-linecap="round"/>':'')
    +t+'<text x="14" y="120" font-size="12" fill="#63666A">0</text><text x="94" y="12" font-size="12" fill="#63666A">3</text><text x="176" y="120" font-size="12" fill="#63666A">6</text></svg>';
 }
 function lineChart(){
-  var W=640,H=250,L=52,R=16,T=14,B=34,bud=num('budget_month')||0;
-  var max=Math.max.apply(null,MONTHS.map(function(x){return Math.max(x.rev,x.exp);}).concat([bud]))*1.1||1;
+  if(!entered('rev')&&!entered('exp'))return '<div class="label">No monthly numbers entered yet for '+esc(SETTINGS.year||'this year')+'.</div>';
+  var W=640,H=250,L=52,R=16,T=14,B=34,bud=num('budget_month');
+  var max=Math.max.apply(null,MONTHS.map(function(x){return Math.max(x.rev||0,x.exp||0);}).concat([bud||0]))*1.1||1;
   var step=Math.pow(10,Math.floor(Math.log10(max)));var top=Math.ceil(max/step)*step;if(top/step>6){step*=2;top=Math.ceil(max/step)*step;}
   function X(i){return L+(W-L-R)*i/(MONTHS.length-1);} function Y(v){return T+(H-T-B)*(1-v/top);}
   var g='';for(var v=0;v<=top;v+=step){g+='<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="#E4E7EA"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" font-size="12" text-anchor="end" fill="#63666A">'+money(v)+'</text>';}
   var lab=MONTHS.map(function(x,i){return '<text x="'+X(i)+'" y="'+(H-10)+'" font-size="12" text-anchor="middle" fill="#63666A">'+esc(x.m)+'</text>';}).join('');
-  var done=entered();
-  function pts(k){return MONTHS.slice(0,done).map(function(x,i){return X(i).toFixed(1)+','+Y(+x[k]||0).toFixed(1);}).join(' ');}
-  var last=Math.max(0,done-1);
+  // A blank month breaks the line; a month on its own shows as a dot.
+  function line(k,attrs,color){var runs=[],cur=null;MONTHS.forEach(function(x,i){if(x[k]==null){cur=null;return;}if(!cur){cur=[];runs.push(cur);}cur.push([X(i).toFixed(1),Y(x[k]).toFixed(1)]);});
+    return runs.map(function(r){return r.length===1?'<circle cx="'+r[0][0]+'" cy="'+r[0][1]+'" r="4" fill="'+color+'"/>':'<polyline points="'+r.map(function(p){return p.join(',');}).join(' ')+'" fill="none" stroke="'+color+'" '+attrs+'/>';}).join('');}
+  var last=-1;MONTHS.forEach(function(x,i){if(x.rev!=null)last=i;});
   return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Monthly revenue and expenses against the monthly budget">'+g
-   +'<line x1="'+L+'" y1="'+Y(bud)+'" x2="'+(W-R)+'" y2="'+Y(bud)+'" stroke="#63666A" stroke-dasharray="3 5"/>'
-   +'<polyline points="'+pts('exp')+'" fill="none" stroke="#F05A22" stroke-width="3" stroke-dasharray="8 6"/>'
-   +'<polyline points="'+pts('rev')+'" fill="none" stroke="#0D2746" stroke-width="4"/>'
-   +'<circle cx="'+X(last)+'" cy="'+Y(+MONTHS[last].rev||0)+'" r="6" fill="#0D2746"/>'+lab+'</svg>'
-   +'<div class="legend"><span><i style="background:#0D2746"></i>Revenue</span><span><i style="background:#F05A22"></i>Expenses (dashed)</span><span><i style="background:#63666A"></i>Monthly budget (dotted)</span></div>';
+   +(bud==null?'':'<line x1="'+L+'" y1="'+Y(bud)+'" x2="'+(W-R)+'" y2="'+Y(bud)+'" stroke="#63666A" stroke-dasharray="3 5"/>')
+   +line('exp','stroke-width="3" stroke-dasharray="8 6"','#F05A22')+line('rev','stroke-width="4"','#0D2746')
+   +(last<0?'':'<circle cx="'+X(last)+'" cy="'+Y(MONTHS[last].rev)+'" r="6" fill="#0D2746"/>')+lab+'</svg>'
+   +'<div class="legend"><span><i style="background:#0D2746"></i>Revenue</span><span><i style="background:#F05A22"></i>Expenses (dashed)</span>'+(bud==null?'':'<span><i style="background:#63666A"></i>Monthly revenue budget (dotted)</span>')+'</div>';
 }
-function statusPill(v){var c=(v==='On track')?'ok':(v==='Behind'?'behind':'watch');return '<span class="pill '+c+'">'+esc(v||'Not set')+'</span>';}
+function statusPill(v){var c={'On track':'ok','Watch':'watch','Behind':'behind','Complete':'done'}[v]||'none';return '<span class="pill '+c+'">'+esc(v||'Not set')+'</span>';}
 function listRows(rs,withDate){return rs.map(function(r){
-  var flag=(withDate&&stale(r))?' <span class="pill stale">Needs update</span>':'';
+  var flag=(withDate&&r.value!=null&&r.value!==''&&stale(r))?' <span class="pill stale">Needs update</span>':'';
   var d=(withDate&&r.asOf)?'<div class="small">as of '+asOfText(r.asOf)+flag+'</div>':(withDate?'<div class="small">'+flag+'</div>':'');
   return '<div class="row"><span>'+esc(r.label)+d+'</span><b>'+esc(show(r))+'</b></div>';}).join('');}
-function asksCard(){var a=group('asks').filter(function(r){return r.value;});
-  return '<div class="card navy"><img class="watermark" src="assets/brand/fcs-mark-color.svg" alt=""><h2>Where the board can help</h2>'+(a.length?a.map(function(r){return '<div>'+esc(r.value)+'</div>';}).join(''):'<div>Nothing entered yet.</div>')+'</div>';}
+function asksCard(){var a=ASKS;
+  return '<div class="card navy"><img class="watermark" src="assets/brand/fcs-mark-color.svg" alt=""><h2>Where the board can help</h2>'+(a.length?a.map(function(r){return '<div>'+esc(r)+'</div>';}).join(''):'<div>Nothing entered yet.</div>')+'</div>';}
 
+function tile(id){return num(id)==null?'Not entered':show(row(id));}
 function vOverview(){
-  var rev=sum('rev'),bud=(num('budget_month')||0)*entered(),pr=group('priorities'),on=pr.filter(function(r){return r.value==='On track';}).length;
+  var rev=sum('rev'),goal=pctOf(num('fund_raised'),num('fund_goal')),n=PRIORITIES.length;
+  var on=PRIORITIES.filter(function(p){return p.status==='On track'||p.status==='Complete';}).length;
+  var begun=PRIORITIES.some(function(p){return p.status&&p.status!=='Not started';});
+  var pt=!n?['Strategic priorities','Not entered','Strategy']:(begun?['Priorities on track',on+' of '+n,'Strategy']:['Strategic priorities',String(n),'None started yet']);
   var tiles=[
-   ['money','Revenue, year to date',money(rev),(pctOf(rev,bud)==null?'':pctOf(rev,bud)+'% of budget to date'),'navy'],
+   ['money','Revenue, year to date',money(rev),ofBudget(rev,budget('budget_month','rev')),'navy'],
    ['money','Cash on hand',(num('cash_months')==null?'Not entered':num('cash_months')+' mo.'),'months of expenses','navy'],
-   ['money','Raised to date',money(num('fund_raised')),(pctOf(num('fund_raised'),num('fund_goal'))||0)+'% of goal','navy'],
-   ['neighborhoods','Rental homes FCS manages',show(row('n_rentals')),'Housing','teal'],
-   ['priorities','Open positions',show(row('c_open')),'Capacity','gray'],
-   ['priorities','Priorities on track',on+' of '+pr.length,'Strategy','gray']];
+   ['money','Raised to date',money(num('fund_raised')),(goal==null?'':goal+'% of goal'),'navy'],
+   ['neighborhoods','Rental homes FCS manages',tile('n_rentals'),'Housing','teal'],
+   ['priorities','Open positions',tile('c_open'),'Capacity','gray'],
+   ['priorities'].concat(pt,['gray'])];
   return '<div class="grid">'+tiles.map(function(t){return '<button type="button" class="card acc-'+t[4]+'" data-view="'+t[0]+'" style="flex:1 1 170px"><span class="label">'+esc(t[1])+'</span><span class="big">'+esc(t[2])+'</span><span class="small">'+esc(t[3])+'</span></button>';}).join('')+'</div>'
    +'<div class="grid" style="margin-top:16px"><div class="card wide"><h2>Revenue and expenses by month</h2>'+lineChart()+'</div>'
-   +'<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">'+asksCard()
+   +'<div class="stack">'+asksCard()
    +'<div class="card"><h2>Programs and partners</h2><div>The logic model shows every program, partner and measure by area.</div><a href="'+LOGIC+'">Open the logic model</a></div></div></div>';
 }
 function vMoney(){
-  var rev=sum('rev'),exp=sum('exp'),n=entered(),rb=(num('budget_month')||0)*n,eb=(num('budget_month_exp')||0)*n,tgt=num('reserve_target');
-  var fp=pctOf(num('fund_raised'),num('fund_goal'))||0;
+  var rev=sum('rev'),exp=sum('exp'),rb=budget('budget_month','rev'),eb=budget('budget_month_exp','exp'),tgt=num('reserve_target');
+  var net=(rev!=null&&exp!=null&&entered('rev')===entered('exp'))?rev-exp:null;
+  var fp=pctOf(num('fund_raised'),num('fund_goal')),top3=num('top3');
   var SPEND={'Housing':'var(--teal)','Economic Vitality':'var(--green)','Education':'var(--lime)','Health and Wellness':'var(--orange)','Back office':'var(--gray)'};
-  function bars(g,cls,colors){return group(g).map(function(r){var b=bar(r.value,cls);if(colors&&colors[r.label])b=b.replace('<i style="','<i style="background:'+colors[r.label]+';');return '<div style="display:flex;flex-direction:column;gap:4px"><div class="row" style="border:0;padding:0"><span>'+esc(r.label)+'</span><b>'+esc(show(r))+'</b></div>'+b+'</div>';}).join('');}
+  function line(label,text,p,color){return '<div style="display:flex;flex-direction:column;gap:4px"><div class="row" style="border:0;padding:0"><span>'+esc(label)+'</span><b>'+esc(text)+'</b></div>'+bar(p).replace('<i style="','<i style="'+(color?'background:'+color+';':''))+'</div>';}
+  // Spending is entered in dollars. The shares are worked out here, and only once every line is in.
+  var sp=group('Spending by pillar'),full=sp.length&&sp.every(function(r){return r.value!=null;}),tot=sp.reduce(function(t,r){return t+(r.value||0);},0);
+  var spend=sp.map(function(r){var p=full?pctOf(r.value,tot):null;return line(r.label,r.value==null?'Not entered yet':(p==null?money(r.value):p+'%'),p,SPEND[r.label]);}).join('');
+  var spDate=sp.map(function(r){return r.asOf;}).filter(Boolean).sort()[0];
+  var src=group('Where it comes from').map(function(r){return line(r.label,show(r),r.value);}).join('');
   return '<div class="grid">'
-   +'<div class="card"><span class="label">Revenue, year to date</span><span class="big">'+money(rev)+'</span>'+bar(pctOf(rev,rb))+'<span class="small">'+(pctOf(rev,rb)||0)+'% of budget to date</span></div>'
-   +'<div class="card"><span class="label">Expenses, year to date</span><span class="big">'+money(exp)+'</span>'+bar(pctOf(exp,eb),'navyfill')+'<span class="small">'+(pctOf(exp,eb)||0)+'% of budget to date</span></div>'
-   +'<div class="card"><span class="label">Net surplus, year to date</span><span class="big">'+money(rev-exp)+'</span><div class="row"><span>Operating reserves</span><b>'+esc(show(row('reserve_months')))+'</b></div><span class="small">Reserve target: '+(tgt==null?'not set':tgt+' months')+'</span></div>'
+   +'<div class="card"><span class="label">Revenue, year to date</span><span class="big">'+money(rev)+'</span>'+bar(pctOf(rev,rb))+'<span class="small">'+ofBudget(rev,rb)+'</span></div>'
+   +'<div class="card"><span class="label">Expenses, year to date</span><span class="big">'+money(exp)+'</span>'+bar(pctOf(exp,eb),'navyfill')+'<span class="small">'+ofBudget(exp,eb)+'</span></div>'
+   +'<div class="card"><span class="label">Net surplus, year to date</span><span class="big">'+money(net)+'</span><div class="row"><span>Operating reserves</span><b>'+esc(show(row('reserve_months')))+'</b></div><span class="small">Reserve target: '+(tgt==null?'not set':tgt+' months')+'</span></div>'
    +'<div class="card" style="align-items:center"><span class="label" style="align-self:flex-start">Cash on hand</span>'+gauge(num('cash_months'),tgt)+'<span class="big">'+esc(show(row('cash_months')))+'</span><span class="small">of expenses</span></div></div>'
    +'<div class="grid" style="margin-top:16px"><div class="card wide"><h2>Revenue and expenses by month</h2>'+lineChart()+'</div>'
-   +'<div class="card" style="flex:1 1 300px"><h2>Spending by pillar</h2>'+bars('pillars','',SPEND)+'<span class="small">as of '+asOfText(row('sp_housing').asOf)+'</span></div></div>'
-   +'<div class="grid" style="margin-top:16px"><div class="card wide"><h2>Fundraising</h2><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="big">'+money(num('fund_raised'))+'</span><span class="label">of '+money(num('fund_goal'))+' goal</span></div>'+bar(fp,'navyfill')+'<span class="small">'+fp+'% of goal. The top three sources are '+esc(show(row('top3')))+' of revenue.</span></div>'
-   +'<div class="card" style="flex:1 1 300px"><h2>Where it comes from</h2>'+bars('sources')+'</div></div>';
+   +'<div class="card" style="flex:1 1 300px"><h2>Spending by pillar</h2>'+spend+(spDate?'<span class="small">as of '+asOfText(spDate)+'</span>':'')+'</div></div>'
+   +'<div class="grid" style="margin-top:16px"><div class="card wide"><h2>Fundraising</h2><div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><span class="big">'+money(num('fund_raised'))+'</span><span class="label">'+(num('fund_goal')==null?'Goal not entered':'of '+money(num('fund_goal'))+' goal')+'</span></div>'+bar(fp,'navyfill')+'<span class="small">'+(fp==null?'':fp+'% of goal. ')+(top3==null?'':'The top three sources are '+top3+'% of revenue.')+'</span></div>'
+   +'<div class="card" style="flex:1 1 300px"><h2>Where it comes from</h2>'+src+'</div></div>';
 }
 function vNeighborhoods(){
   var names=['Footprint','Housing','Economic Development','Health and Wellness','Education'];
   return '<div class="grid">'+names.map(function(nm){return '<div class="card" style="flex:1 1 340px;border-top-color:'+PILLAR[nm]+'"><h2>'+esc(nm)+'</h2>'+listRows(group(nm),true)+(nm==='Footprint'?'':'<a href="'+LOGIC+'" class="small">See '+esc(nm)+' on the logic model</a>')+'</div>';}).join('')+asksCard()+'</div>'
-   +'<p class="note" style="margin-top:16px">An item shows Needs update when its date is older than the last board meeting or it has no date. Nothing reads as current when it is not.</p>';
+   +'<p class="note" style="margin-top:16px">An item shows Needs update when its date is older than the last board meeting, or when it has a number and no date. Nothing reads as current when it is not.</p>';
 }
-function vPriorities(){
-  var pr=group('priorities').map(function(r){return '<div class="row"><span>'+esc(r.label)+'</span>'+statusPill(r.value)+'</div>';}).join('');
-  return '<div class="grid"><div class="card" style="flex:1 1 340px"><h2>Strategic priorities</h2>'+pr+'<span class="small">To be set at the December board meeting</span></div>'
-   +'<div class="card" style="flex:1 1 340px"><h2>Organizational capacity</h2>'+listRows(group('capacity'))+'</div>'
-   +'<div class="card" style="flex:1 1 340px"><h2>Governance</h2>'+listRows(group('governance'))+'</div></div>';
+var OPEN={};
+function edge(p){var c=[],n=p.name.toLowerCase();
+  if(/foundation/i.test(p.group))return '<i style="background:var(--navy)"></i>';
+  if(/health|wellness/.test(n))c.push('orange');if(/education/.test(n))c.push('lime');if(/housing/.test(n))c.push('teal');if(/economic/.test(n))c.push('green');
+  return (c.length?c:['gray']).map(function(x){return '<i style="background:var(--'+x+')"></i>';}).join('');}
+function priorityCard(p,all){
+  var done=p.items.filter(function(i){return i.status==='Complete';}).length,h='';
+  var items=p.items.map(function(i){var t=(i.heading&&i.heading!==h)?'<h4>'+esc(i.heading)+'</h4>':'';h=i.heading;
+    return t+'<div class="it"><div><b>'+esc(i.name)+'</b>'+(i.detail?'<span>'+esc(i.detail)+'</span>':'')+'</div>'+statusPill(i.status)+'</div>';}).join('');
+  return '<div class="pri"><div class="edge" aria-hidden="true">'+edge(p)+'</div><details data-no="'+esc(p.no)+'"'+((all||OPEN[p.no])?' open':'')+'><summary><i class="chev" aria-hidden="true"></i><span class="t">'+esc(p.name)
+   +'<span>'+(p.items.length?done+' of '+p.items.length+' complete':'No items entered yet')+'</span></span>'+statusPill(p.status)+'</summary><div class="items">'+items+'</div></details></div>';}
+function vPriorities(all){
+  var groups=[];PRIORITIES.forEach(function(p){if(groups.indexOf(p.group)<0)groups.push(p.group);});
+  var open=PRIORITIES.length&&PRIORITIES.every(function(p){return OPEN[p.no];});
+  var body=groups.map(function(g){return '<section class="pri-col'+(/foundation/i.test(g)?'':' prog')+'"><h3>'+esc(g)+'</h3>'+PRIORITIES.filter(function(p){return p.group===g;}).map(function(p){return priorityCard(p,all===true);}).join('')+'</section>';}).join('');
+  return '<div class="pri-head"><h2>Strategic priorities</h2>'+(PRIORITIES.length?'<button type="button" id="toggleAll">'+(open?'Close all':'Open all')+'</button>':'')+'</div>'
+   +(PRIORITIES.length?'<div class="pri-cols">'+body+'</div>':'<div class="card"><div>No priorities entered yet.</div></div>')
+   +'<div class="grid" style="margin-top:16px"><div class="card" style="flex:1 1 340px"><h2>Organizational capacity</h2>'+listRows(group('Organizational capacity'))+'</div>'
+   +'<div class="card" style="flex:1 1 340px"><h2>Governance</h2>'+listRows(group('Governance'))+'</div></div>';
 }
-function vSheet(){
-  var body=ROWS.map(function(r){
-    var val=(r.value==null?'':r.value);
-    return '<tr class="'+(r.src==='master'?'auto':'')+'"><td>'+esc(r.tab)+'</td><td><label for="v_'+r.id+'">'+esc(r.label)+'</label></td>'
-     +'<td><input id="v_'+r.id+'" data-id="'+r.id+'" data-f="value" value="'+esc(val)+'"></td>'
-     +'<td><input id="d_'+r.id+'" data-id="'+r.id+'" data-f="asOf" type="date" value="'+esc(r.asOf)+'" aria-label="As of date for '+esc(r.label)+'"></td>'
-     +'<td>'+(r.src==='master'?'Master list for Measures':'Entered in manually')+'</td></tr>';}).join('');
-  var mon=MONTHS.map(function(x,i){return '<tr class="auto"><td>'+esc(x.m)+'</td><td><input id="mr_'+i+'" data-m="'+i+'" data-f="rev" value="'+(x.rev==null?'':x.rev)+'" aria-label="Revenue for '+esc(x.m)+'"></td><td><input id="me_'+i+'" data-m="'+i+'" data-f="exp" value="'+(x.exp==null?'':x.exp)+'" aria-label="Expenses for '+esc(x.m)+'"></td></tr>';}).join('');
-  return '<div class="card" style="gap:6px"><h2>This screen stands in for the Google Sheet</h2><p class="note" style="margin:0">Change any value, then open another tab to see the dashboard redraw. In the real version these are cells in the sheet. Shaded rows would fill in from the Master list for Measures, so only the white rows are typed. Changes here are not saved when you close the page.</p><div id="saved" class="small" role="status" aria-live="polite"></div></div>'
-   +'<div class="tablewrap" style="margin-top:16px"><table><thead><tr><th>Tab</th><th>Item</th><th>Value</th><th>As of</th><th>Where it comes from</th></tr></thead><tbody>'+body+'</tbody></table></div>'
-   +'<div class="tablewrap" style="margin-top:16px"><table style="min-width:420px"><thead><tr><th>Month</th><th>Revenue</th><th>Expenses</th></tr></thead><tbody>'+mon+'</tbody></table></div>';
-}
-var RENDER={overview:vOverview,money:vMoney,neighborhoods:vNeighborhoods,priorities:vPriorities,sheet:vSheet};
+var RENDER={overview:vOverview,money:vMoney,neighborhoods:vNeighborhoods,priorities:vPriorities};
 var TITLES={overview:'Overview',money:'Money',neighborhoods:'Neighborhoods',priorities:'Priorities and governance'};
-var current='overview';
+var current='overview',ready=false;
+function draw(v,all){return RENDER[v](all).replace(/<span class="big">Not entered( yet)?/g,'<span class="big empty">Not entered');}
 function printAll(){
-  var html=['overview','money','neighborhoods','priorities'].map(function(v){return '<section class="print-section"><h2 class="print-section-title">'+esc(TITLES[v])+'</h2>'+RENDER[v]()+'</section>';}).join('');
+  printing=true;
+  var html=['overview','money','neighborhoods','priorities'].map(function(v){return '<section class="print-section"><h2 class="print-section-title">'+esc(TITLES[v])+'</h2>'+draw(v,true)+'</section>';}).join('');
   document.getElementById('view').innerHTML=html;
-  var restore=function(){window.removeEventListener('afterprint',restore);go(current);};
+  var restore=function(){window.removeEventListener('afterprint',restore);go(current);setTimeout(function(){printing=false;},0);};
   window.addEventListener('afterprint',restore);
   window.print();
 }
 function go(name){
   if(VIEWS.indexOf(name)<0)name='overview';
   current=name;
-  document.getElementById('view').innerHTML=RENDER[name]();
+  document.getElementById('view').innerHTML=draw(name);
   var bs=document.querySelectorAll('nav button');
   for(var i=0;i<bs.length;i++){if(bs[i].getAttribute('data-view')===name)bs[i].setAttribute('aria-current','page');else bs[i].removeAttribute('aria-current');}
   try{if(location.hash.slice(1)!==name)location.hash=name;}catch(e){}
 }
-document.addEventListener('click',function(e){var t=e.target.closest('[data-view]');if(t){go(t.getAttribute('data-view'));}});
-document.addEventListener('change',function(e){
-  var t=e.target;if(!t.matches||!t.matches('input'))return;
-  if(t.hasAttribute('data-m')){var n=parseFloat(t.value);MONTHS[+t.getAttribute('data-m')][t.getAttribute('data-f')]=isFinite(n)?n:null;}
-  else if(t.hasAttribute('data-id')){var r=row(t.getAttribute('data-id')),f=t.getAttribute('data-f');
-    if(f==='asOf'){r.asOf=t.value;}
-    else if(r.unit==='text'||r.unit==='status'){r.value=t.value;}
-    else{var v=parseFloat(String(t.value).replace(/[$,%\s]/g,''));r.value=isFinite(v)?v:null;}}
-  var s=document.getElementById('saved');if(s)s.textContent='Updated. Open any tab to see it.';
-});
-window.addEventListener('hashchange',function(){go(location.hash.slice(1));});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-view]');if(t&&ready){go(t.getAttribute('data-view'));}});
+// 'toggle' does not bubble, so it is caught on the way down. Printing opens everything without changing what was open.
+var printing=false;
+document.addEventListener('toggle',function(e){var d=e.target;if(printing||!d.matches||!d.matches('.pri details')||!d.isConnected)return;
+  OPEN[d.getAttribute('data-no')]=d.open;var b=document.getElementById('toggleAll');
+  if(b)b.textContent=PRIORITIES.every(function(p){return OPEN[p.no];})?'Close all':'Open all';},true);
+document.addEventListener('click',function(e){if(!e.target.closest('#toggleAll'))return;
+  var to=!PRIORITIES.every(function(p){return OPEN[p.no];});PRIORITIES.forEach(function(p){OPEN[p.no]=to;});
+  document.querySelectorAll('.pri details').forEach(function(d){d.open=to;});e.target.closest('#toggleAll').textContent=to?'Close all':'Open all';});
+window.addEventListener('hashchange',function(){if(ready&&location.hash.slice(1)!==current)go(location.hash.slice(1));});
 // Printing works on the hosted site and from a downloaded copy; a private preview frame cannot open the print dialog.
 (function(){var t=document.getElementById('printTools');if(!t)return;
-  t.hidden=!(/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost');
+  window.showPrint=function(){t.hidden=!(/github\.io$/.test(location.hostname)||location.protocol==='file:'||location.hostname==='localhost');};
   document.getElementById('printThis').addEventListener('click',function(){window.print();});
   document.getElementById('printAll').addEventListener('click',printAll);})();
-document.getElementById('meetingLine').textContent=SETTINGS.meeting+' · sample data';
-go(location.hash.slice(1)||'overview');
+FCS_SHEET.load().then(function(d){
+  SETTINGS=d.settings;ROWS=d.rows;MONTHS=d.months;PRIORITIES=d.priorities;ASKS=d.asks;ready=true;
+  document.getElementById('meetingLine').textContent=[SETTINGS.meeting,SETTINGS.asOf?'As of '+longDate(SETTINGS.asOf):''].filter(Boolean).join(' · ');
+  showPrint();go(location.hash.slice(1)||'overview');
+}).catch(function(e){
+  ready=false;if(window.console)console.error('Dashboard: '+e.message);
+  document.getElementById('view').innerHTML='<div class="card acc-orange" role="alert"><h2>The numbers could not be loaded</h2><div>Refresh the page to try again. If this keeps happening, check that the FCS Dashboard Data Sheet is still shared as "Anyone with the link" can view, and that no column headers were changed.</div></div>';
+});
 </script>
 </body>
 </html>
