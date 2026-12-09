@@ -107,6 +107,9 @@ a{color:var(--navy);font-weight:600}
 .pri .it div span{display:block;font-size:14px}
 .pri .it .pill{align-self:flex-start}
 @media (prefers-reduced-motion:reduce){.pri .chev{transition:none}}
+.credit{max-width:1180px;margin:0 auto;padding:0 24px 28px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;color:var(--gray)}
+.credit a{display:inline-flex}
+.credit img{height:26px;width:auto;display:block}
 .print-only{display:none}
 .print-section-title{font-family:var(--font-head);font-weight:700;font-size:20px;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);margin:0 0 12px;padding-bottom:6px;border-bottom:3px solid var(--teal)}
 @media (max-width:560px){.head-title{text-align:left}.head-in img{height:50px}nav .print-tools{margin-left:0}}
@@ -160,6 +163,9 @@ a{color:var(--navy);font-weight:600}
   .pri .it div span{display:inline;font-size:10.5px}
   .pri .it b::after{content:": "}
   .pri .pill{font-size:9.5px;padding:1px 7px}
+  .row{font-size:12px;padding-bottom:4px}
+  .credit{padding:6px 0 0;font-size:10px;break-inside:avoid}
+  .credit img{height:18px}
   .print-only{display:block}
   .print-section{break-before:page}
   .print-section:first-child{break-before:auto}
@@ -191,6 +197,10 @@ a{color:var(--navy);font-weight:600}
   </nav>
   <div id="view"><div class="card"><div role="status">Loading the numbers…</div></div></div>
 </main>
+<footer class="credit">
+  <span>Built by</span>
+  <a href="https://cerca.solutions" target="_blank" rel="noopener"><img src="assets/cerca-logo.svg" alt="Cerca Solutions"></a>
+</footer>
 <script src="assets/sheet-loader.js?v=20261208"></script>
 <script>
 var LOGIC = 'https://cercasolutions.github.io/fcs-logic-model/';
